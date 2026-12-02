@@ -6,7 +6,6 @@ import Container from "react-bootstrap/Container";
 import Skills from "./pages/skills/skills.component";
 import MyNavbar from "./components/my-navbar/mynavbar.component";
 import MyCarousal from "./components/my-carousal/my-carousal.component";
-import TitleMessage from "./components/title-message/title-message.component";
 import About from "./pages/about/about.components";
 import Contact from "./pages/contact-form/contact-form.component";
 import FooterPanel from "./components/footer/footer.component";
@@ -31,7 +30,6 @@ const SectionFallback = () => (
 const HomePage = ({ activeSkill, setActiveSkill }) => (
   <>
     <MyCarousal />
-    <TitleMessage />
 
     <div>
       <Container className="container-box rounded fade-up">

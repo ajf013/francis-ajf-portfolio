@@ -1,44 +1,114 @@
-import React from 'react'
-import Navbar from 'react-bootstrap/Navbar'
-import Nav from 'react-bootstrap/Nav';
-import Logo from '../../assets/icons/logow.webp'
-
+import React, { useState, useEffect } from "react";
 import "./mynavbar.style.css";
 
-const MyNavbar = () => {
-    const [expanded, setExpanded] = React.useState(false);
+const NAV_ITEMS = [
+  { href: "/#home", label: "Home", icon: "fas fa-home" },
+  { href: "/#about", label: "About", icon: "fas fa-user" },
+  { href: "/#skills", label: "Skills", icon: "fas fa-layer-group" },
+  { href: "/#experience", label: "Experience", icon: "fas fa-briefcase" },
+  { href: "/#projects", label: "Projects", icon: "fas fa-code" },
+  { href: "/#certifications", label: "Certifications", icon: "fas fa-certificate" },
+  { href: "/#contact", label: "Contact", icon: "fas fa-envelope" },
+];
 
-    return (
-        <>
-            <Navbar
-                expanded={expanded}
-                fixed="top"
-                collapseOnSelect
-                expand="md"
-                variant="dark"
-                className="animate-navbar nav-theme justify-content-between"
+const MyNavbar = () => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [drawerOpen]);
+
+  return (
+    <>
+      <header className="custom-navbar">
+        <div className="custom-navbar-inner">
+          <a href="/#home" className="brand-mark" aria-label="Francis Cruz Home">
+            <span className="brand-monogram">FC</span>
+            <span className="brand-text">fcruz.org</span>
+          </a>
+
+          {/* Desktop Navigation */}
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            {NAV_ITEMS.map((item) => (
+              <a key={item.href} href={item.href} className="nav-link">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            className={`mobile-menu-btn ${drawerOpen ? "open" : ""}`}
+            onClick={() => setDrawerOpen((prev) => !prev)}
+            aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={drawerOpen}
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Slide-Over Glass Drawer */}
+      {drawerOpen && (
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`mobile-drawer ${drawerOpen ? "open" : ""}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!drawerOpen}
+      >
+        <div className="mobile-drawer-header">
+          <span className="brand-mark">
+            <span className="brand-monogram">FC</span>
+            <span className="brand-text">Francis Cruz</span>
+          </span>
+          <button
+            type="button"
+            className="mobile-drawer-close"
+            onClick={() => setDrawerOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            <i className="fas fa-times"></i>
+          </button>
+        </div>
+
+        <nav className="mobile-drawer-links">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="mobile-drawer-link"
+              onClick={() => setDrawerOpen(false)}
             >
-                <Navbar.Brand href="#home">
-                    <img className="logo" src={Logo} alt="My Portfolio Logo" />
-                </Navbar.Brand>
-                <Navbar.Toggle
-                    aria-controls="responsive-navbar-nav"
-                    onClick={() => setExpanded(expanded ? false : "expanded")}
-                />
-                <Navbar.Collapse id="responsive-navbar-nav">
-                    <Nav className="ml-auto">
-                        <Nav.Link href="/#home" onClick={() => setExpanded(false)}>Home</Nav.Link>
-                        <Nav.Link href="/#about" onClick={() => setExpanded(false)}>About</Nav.Link>
-                        <Nav.Link href="/#skills" onClick={() => setExpanded(false)}>Skills</Nav.Link>
-                        <Nav.Link href="/#experience" onClick={() => setExpanded(false)}>Experience</Nav.Link>
-                        <Nav.Link href="/#projects" onClick={() => setExpanded(false)}>Projects</Nav.Link>
-                        <Nav.Link href="/#certifications" onClick={() => setExpanded(false)}>Certifications</Nav.Link>
-                        <Nav.Link href="/#contact" onClick={() => setExpanded(false)}>Contact</Nav.Link>
-                    </Nav>
-                </Navbar.Collapse>
-            </Navbar>
-        </>
-    )
-}
+              <i className={item.icon} aria-hidden="true"></i>
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="mobile-drawer-footer">
+          <a
+            href="/#contact"
+            className="mobile-drawer-cta"
+            onClick={() => setDrawerOpen(false)}
+          >
+            Let&apos;s Talk
+          </a>
+        </div>
+      </aside>
+    </>
+  );
+};
 
 export default MyNavbar;

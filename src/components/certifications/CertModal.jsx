@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import "./CertModal.css";
 
 const getSkillsMeasured = (name) => {
@@ -92,12 +93,21 @@ const getSkillsMeasured = (name) => {
 };
 
 const CertModal = ({ isOpen, onClose, cert }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !cert) return null;
 
   const skills = getSkillsMeasured(cert.name);
 
-  return (
-    <div className="cert-modal-overlay" onClick={onClose}>
+  return createPortal(
+    <div className="cert-modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={cert.name}>
       <div className="cert-modal-content" onClick={(e) => e.stopPropagation()}>
         <button className="cert-modal-close" onClick={onClose} aria-label="Close modal">
           <i className="fas fa-times"></i>
@@ -148,7 +158,8 @@ const CertModal = ({ isOpen, onClose, cert }) => {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

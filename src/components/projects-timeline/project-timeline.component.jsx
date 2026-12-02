@@ -9,28 +9,25 @@ import Container from "react-bootstrap/Container";
 import L_CloudSentry from "../../assets/img/projects/cloudsentry.webp";
 import L_CruzOpsAI from "../../assets/img/projects/cruzops-ai.webp";
 import L_AzureFinancialInsights from "../../assets/img/projects/azure-financial-insights.webp";
-import L_ConverterApp from "../../assets/img/projects/converter-app.webp";
-import L_StickyNotesApp from "../../assets/img/projects/sticky-notes-app.webp";
-import L_WeatherApp from "../../assets/img/projects/weather_app.webp";
-import L_JobsSearch from "../../assets/img/projects/Job-Search-Apply.webp";
+import L_GraphShell from "../../assets/img/projects/graphshell.webp";
+import L_BicepStudio from "../../assets/img/projects/bicep-studio.webp";
+import L_AzurePlatform from "../../assets/img/projects/azure-platform.webp";
+import L_UniCompile from "../../assets/img/projects/unicompile.webp";
 
 // Tech stack icons
 import L_REACT from "../../assets/img/skills/react.svg";
-import L_HTML5 from "../../assets/img/skills/html-5.svg";
-import L_CSS3 from "../../assets/img/skills/css3.svg";
 import L_JAVASCRIPT from "../../assets/img/skills/javascript.svg";
 import L_TYPESCRIPT from "../../assets/img/skills/typescript.svg";
 import L_AZURE from "../../assets/img/skills/azure.svg";
 import L_AZURE_DEVOPS from "../../assets/img/skills/azure-devops.svg";
 import L_TERRAFORM from "../../assets/img/skills/terraform.svg";
-import L_SUPABASE from "../../assets/img/skills/supabase.svg";
 
 import "./project-timeline.style.css";
 
 const projectsData = [
   {
     title: "CloudSentry",
-    description: "A cloud security platform evaluating posture, compliance alerts, and risk assessments using dual AI engines (Azure OpenAI and Gemini).",
+    description: "A cloud security platform evaluating Azure subscription posture, compliance alerts, and risk assessments using dual AI engines (Azure OpenAI and Gemini).",
     image: L_CloudSentry,
     tech: [L_REACT, L_TYPESCRIPT, L_AZURE, L_AZURE_DEVOPS],
     live: "https://cloudsentry.fcruz.org",
@@ -38,7 +35,7 @@ const projectsData = [
   },
   {
     title: "CruzOps-AI",
-    description: "An AIOps chat assistant querying Azure infrastructure resources and generating optimized Terraform modules & scripts in real-time.",
+    description: "An AIOps chat assistant querying Azure infrastructure resources and generating optimized Azure PowerShell, Azure CLI, and Terraform modules in real-time.",
     image: L_CruzOpsAI,
     tech: [L_REACT, L_JAVASCRIPT, L_AZURE, L_TERRAFORM],
     live: "https://pscli.fcruz.org/",
@@ -46,43 +43,43 @@ const projectsData = [
   },
   {
     title: "Azure Financial Insights",
-    description: "A FinOps governance dashboard tracking resource spend, budgeting, forecasts, and generating cost-saving right-sizing suggestions.",
+    description: "A FinOps governance dashboard tracking resource spend, automated budget enforcement, forecasts, and cost-saving right-sizing recommendations.",
     image: L_AzureFinancialInsights,
     tech: [L_REACT, L_JAVASCRIPT, L_AZURE, L_AZURE_DEVOPS],
     live: "https://finops.fcruz.org",
     source: "https://github.com/ajf013/Azure-Financial-Insights"
   },
   {
-    title: "Converter App",
-    description: "A premium, all-in-one client-side file conversion Progressive Web App (PWA) supporting images, audio, and documents with offline compatibility.",
-    image: L_ConverterApp,
-    tech: [L_REACT, L_JAVASCRIPT, L_HTML5, L_CSS3],
-    live: "https://convertme.fcruz.org/",
-    source: "https://github.com/ajf013/converter-app"
+    title: "GraphShell AI Copilot",
+    description: "An interactive browser terminal portal and AI Copilot for Microsoft Graph API and Entra ID directory services with live API transaction logging.",
+    image: L_GraphShell,
+    tech: [L_REACT, L_JAVASCRIPT, L_AZURE],
+    live: "https://entrashell.fcruz.org",
+    source: "https://github.com/ajf013/MS-Graph-Terminal-Portal-AI-Copilot"
   },
   {
-    title: "Sticky Notes App",
-    description: "A high-performance notes app featuring real-time cloud synchronization, premium glassmorphism dashboard, and categorized rich-text notes.",
-    image: L_StickyNotesApp,
-    tech: [L_REACT, L_JAVASCRIPT, L_SUPABASE, L_CSS3],
-    live: "https://sticky-notes.fcruz.org",
-    source: "https://github.com/ajf013/sticky-notes-app"
+    title: "BicepStudio",
+    description: "Open-source online playground for Microsoft Bicep IaC with real-time ARM JSON transpilation, cloud resource visualization, and live P2P sharing.",
+    image: L_BicepStudio,
+    tech: [L_TYPESCRIPT, L_AZURE, L_AZURE_DEVOPS],
+    live: "",
+    source: "https://github.com/ajf013/bicep-studio"
   },
   {
-    title: "Weather App",
-    description: "Real-time weather data for over 200,000 cities worldwide. Features dynamic backgrounds that change based on conditions.",
-    image: L_WeatherApp,
-    tech: [L_HTML5, L_CSS3, L_JAVASCRIPT, L_REACT],
-    live: "https://weather.fcruz.org",
-    source: "https://github.com/ajf013/Weather-app-react"
+    title: "Azure Platform Stack",
+    description: "Modular enterprise Azure landing zone and composite platform stack provisioned using Terraform HCL and the AzureRM provider.",
+    image: L_AzurePlatform,
+    tech: [L_TERRAFORM, L_AZURE, L_AZURE_DEVOPS],
+    live: "",
+    source: "https://github.com/ajf013/fcruz-azure-platform"
   },
   {
-    title: "Jobs Search & Apply",
-    description: "Find and apply for jobs in India using real-time data from Adzuna API. Features role filtering and dark mode support.",
-    image: L_JobsSearch,
-    tech: [L_REACT, L_CSS3],
-    live: "https://jobs.fcruz.org",
-    source: "https://github.com/ajf013/Jobs-Search-and-Apply-React"
+    title: "UniCompile",
+    description: "Sandboxed multi-language online compiler built with Next.js 16, Monaco Editor, and WebAssembly for zero-latency client-side execution.",
+    image: L_UniCompile,
+    tech: [L_REACT, L_TYPESCRIPT],
+    live: "https://unicompile.netlify.app/",
+    source: "https://github.com/ajf013/UniCompile"
   }
 ];
 
@@ -123,9 +120,11 @@ const ProjectTimeLine = ({ activeSkill }) => {
                       ))}
                     </div>
                     <div className="project-buttons">
-                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-btn btn-live">
-                        SEE LIVE
-                      </a>
+                      {project.live && (
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-btn btn-live">
+                          SEE LIVE
+                        </a>
+                      )}
                       <a href={project.source} target="_blank" rel="noopener noreferrer" className="project-btn btn-source">
                         SOURCE CODE
                       </a>

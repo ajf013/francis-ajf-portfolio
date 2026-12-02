@@ -16,7 +16,7 @@ const Contact = () => {
   }, []);
 
   const socialLinks = [
-    { name: "Email", icon: "fas fa-envelope", link: "mailto:fcruz1301@icloud.com", className: "tile-email" },
+    { name: "Email", icon: "fas fa-envelope", link: "mailto:fcruz@fcruz.org", className: "tile-email" },
     { name: "WhatsApp", icon: "fab fa-whatsapp", link: "https://api.whatsapp.com/send?phone=916379649461", className: "tile-whatsapp" },
     { name: "LinkedIn", icon: "fab fa-linkedin", link: "https://www.linkedin.com/in/ajf013-francis-cruz/", className: "tile-linkedin" },
     { name: "GitHub", icon: "fab fa-github", link: "https://github.com/ajf013", className: "tile-github" },
@@ -164,7 +164,7 @@ const Contact = () => {
           )}
           {status === "error" && (
             <p className="contact-feedback error mt-3 mb-0 text-center" role="alert">
-              Could not submit right now. Please email fcruz1301@icloud.com directly.
+              Could not submit right now. Please email fcruz@fcruz.org directly.
             </p>
           )}
         </form>

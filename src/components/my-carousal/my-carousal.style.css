@@ -1,76 +1,53 @@
-/* --------------------
-   Carousel Container
--------------------- */
-
-.carousel,
-.carousel-inner,
-.carousel-item {
+.hero-architectural {
+  position: relative;
+  min-height: 92vh;
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 16px 48px;
   overflow: hidden;
-  height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, rgba(10, 132, 255, 0.16) 0%, transparent 65%);
 }
 
-/* Dark Overlay */
-.carousel-item::after {
-  content: "";
+.hero-grid-bg {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(100, 210, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px, 64px 64px;
+  mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-spotlight {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 90vw);
+  height: 360px;
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.22) 0%, rgba(94, 92, 230, 0.1) 45%, transparent 72%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content-wrapper {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.2) 50%,
-    rgba(0, 0, 0, 0.6) 100%
-  );
-  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
 }
-
-/* --------------------
-   Carousel Image (Ken Burns Effect)
--------------------- */
-
-.custom-img {
-  width: 100%;
-  height: 100vh;
-  object-fit: cover;
-  display: block;
-  transform: scale(1);
-  animation: zoom-effect 20s linear infinite alternate;
-}
-
-@keyframes zoom-effect {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.15);
-  }
-}
-
-/* --------------------
-   Mobile Optimization
--------------------- */
 
 @media (max-width: 768px) {
-  .carousel,
-  .carousel-inner,
-  .carousel-item,
-  .custom-img {
-    height: 70vh;
-  }
-}
-
-/* --------------------
-   iOS Safari Fix
--------------------- */
-
-@supports (-webkit-touch-callout: none) {
-  .carousel,
-  .carousel-inner,
-  .carousel-item,
-  .custom-img {
-    height: 70svh;
+  .hero-architectural {
+    min-height: 82vh;
+    padding: 88px 16px 40px;
   }
 }
