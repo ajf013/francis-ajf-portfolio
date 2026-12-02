@@ -91,6 +91,16 @@ const TitleMessage = () => {
               )}
             />
           </div>
+
+          <div className="mt-4">
+            <a
+              href="#contact"
+              className="btn btn-primary btn-lg rounded-pill px-4 py-2 font-weight-bold shadow"
+              style={{ letterSpacing: "0.5px", fontSize: "1rem" }}
+            >
+              Let&apos;s Talk
+            </a>
+          </div>
         </div>
       </div>
     </MyTitleMessage>

@@ -2,15 +2,15 @@ import React from "react";
 import Container from "react-bootstrap/Container";
 import Card from "react-bootstrap/Card";
 import Tilt from "react-parallax-tilt";
-import L_WIPRO from "../../assets/img/experience/wipro logo.gif";
+import L_WIPRO from "../../assets/img/experience/wipro-logo.webp";
 import "./experience.style.css";
 
 const Experience = () => {
   return (
     <div id="experience" className="py-5">
-      <h1 data-aos="zoom-in" className="text-center font-details-b pb-5">
+      <h2 data-aos="zoom-in" className="text-center font-details-b pb-5">
         EXPERIENCE
-      </h1>
+      </h2>
 
       <div className="timeline-section">
         <Container>

@@ -27,13 +27,13 @@ const MyNavbar = () => {
                 />
                 <Navbar.Collapse id="responsive-navbar-nav">
                     <Nav className="ml-auto">
-                        <Nav.Link href="#home" onClick={() => setExpanded(false)}>Home</Nav.Link>
-                        <Nav.Link href="#about" onClick={() => setExpanded(false)}>About</Nav.Link>
-                        <Nav.Link href="#skills" onClick={() => setExpanded(false)}>Skills</Nav.Link>
-                        <Nav.Link href="#experience" onClick={() => setExpanded(false)}>Experience</Nav.Link>
-                        <Nav.Link href="#projects" onClick={() => setExpanded(false)}>Projects</Nav.Link>
-                        <Nav.Link href="#certifications" onClick={() => setExpanded(false)}>Certifications</Nav.Link>
-                        <Nav.Link href="#contact" onClick={() => setExpanded(false)}>Contact</Nav.Link>
+                        <Nav.Link href="/#home" onClick={() => setExpanded(false)}>Home</Nav.Link>
+                        <Nav.Link href="/#about" onClick={() => setExpanded(false)}>About</Nav.Link>
+                        <Nav.Link href="/#skills" onClick={() => setExpanded(false)}>Skills</Nav.Link>
+                        <Nav.Link href="/#experience" onClick={() => setExpanded(false)}>Experience</Nav.Link>
+                        <Nav.Link href="/#projects" onClick={() => setExpanded(false)}>Projects</Nav.Link>
+                        <Nav.Link href="/#certifications" onClick={() => setExpanded(false)}>Certifications</Nav.Link>
+                        <Nav.Link href="/#contact" onClick={() => setExpanded(false)}>Contact</Nav.Link>
                     </Nav>
                 </Navbar.Collapse>
             </Navbar>

@@ -1,2 +1,19 @@
 [build]
   command = "CI=false npm run build"
+  publish = "build"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://kit.fontawesome.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://maxcdn.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com data:; img-src 'self' data: https:; connect-src 'self' https://login.microsoftonline.com https://management.azure.com https://www.google-analytics.com https://plausible.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

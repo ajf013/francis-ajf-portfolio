@@ -7,8 +7,8 @@ const msalConfig = {
     redirectUri: typeof window !== "undefined" ? window.location.origin : "/",
   },
   cache: {
-    cacheLocation: "localStorage",
-    storeAuthStateInCookie: true,
+    cacheLocation: "sessionStorage",
+    storeAuthStateInCookie: false,
   }
 };
 

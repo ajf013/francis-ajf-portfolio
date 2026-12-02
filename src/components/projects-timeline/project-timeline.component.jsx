@@ -6,13 +6,13 @@ import Image from "react-bootstrap/Image";
 import Container from "react-bootstrap/Container";
 
 // Projects images
-import L_CloudSentry from "../../assets/img/projects/cloudsentry.png";
-import L_CruzOpsAI from "../../assets/img/projects/cruzops-ai.png";
-import L_AzureFinancialInsights from "../../assets/img/projects/azure-financial-insights.png";
-import L_ConverterApp from "../../assets/img/projects/converter-app.png";
-import L_StickyNotesApp from "../../assets/img/projects/sticky-notes-app.png";
-import L_WeatherApp from "../../assets/img/projects/weather_app.png";
-import L_JobsSearch from "../../assets/img/projects/Job-Search-Apply.png";
+import L_CloudSentry from "../../assets/img/projects/cloudsentry.webp";
+import L_CruzOpsAI from "../../assets/img/projects/cruzops-ai.webp";
+import L_AzureFinancialInsights from "../../assets/img/projects/azure-financial-insights.webp";
+import L_ConverterApp from "../../assets/img/projects/converter-app.webp";
+import L_StickyNotesApp from "../../assets/img/projects/sticky-notes-app.webp";
+import L_WeatherApp from "../../assets/img/projects/weather_app.webp";
+import L_JobsSearch from "../../assets/img/projects/Job-Search-Apply.webp";
 
 // Tech stack icons
 import L_REACT from "../../assets/img/skills/react.svg";
@@ -82,27 +82,27 @@ const projectsData = [
     image: L_JobsSearch,
     tech: [L_REACT, L_CSS3],
     live: "https://jobs.fcruz.org",
-    source: "https://github.com/ajf013/Jobs-Search-and-Apply-React.git"
+    source: "https://github.com/ajf013/Jobs-Search-and-Apply-React"
   }
 ];
 
 const ProjectTimeLine = ({ activeSkill }) => {
   useEffect(() => {
-    Aos.init({ duration: 1500 });
+    Aos.init({ duration: 600, once: true });
   }, []);
 
   const isMobile = window.innerWidth < 768;
 
   return (
     <div id="projects" className="py-5">
-      <h1 data-aos="zoom-in" className="text-center font-details-b pb-5">PROJECTS</h1>
+      <h2 data-aos="zoom-in" className="text-center font-details-b pb-5">PROJECTS</h2>
       <Container>
         <div className="project-grid">
           {projectsData.map((project, index) => {
             const isMatching = !activeSkill || project.tech.some(icon => icon === activeSkill.imgSrc);
 
             return (
-              <div key={index} data-aos="fade-up" data-aos-delay={index * 100} className="project-item-wrapper">
+              <div key={index} data-aos="fade-up" data-aos-delay={(index % 3) * 75} className="project-item-wrapper">
                 <Tilt
                   tiltMaxAngleX={10}
                   tiltMaxAngleY={10}
@@ -113,13 +113,13 @@ const ProjectTimeLine = ({ activeSkill }) => {
                   className={`project-card-container ${isMatching ? "highlighted" : "dimmed"}`}
                 >
                 <div className="project-card">
-                  <img src={project.image} alt={project.title} className="project-image" />
+                  <img src={project.image} alt={`${project.title} project screenshot`} className="project-image" loading="lazy" />
                   <div className="project-overlay">
                     <h3 className="project-title">{project.title}</h3>
                     <p className="project-description">{project.description}</p>
                     <div className="project-tech-stack">
                       {project.tech.map((icon, i) => (
-                        <Image key={i} src={icon} className="tech-icon" title="Tech Icon" />
+                        <Image key={i} src={icon} alt="" className="tech-icon" title="Tech Icon" loading="lazy" />
                       ))}
                     </div>
                     <div className="project-buttons">

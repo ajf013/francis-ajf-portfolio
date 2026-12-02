@@ -49,8 +49,12 @@
   justify-content: center;
 }
 
+.copilot-toggle:active {
+  transform: scale(0.95);
+}
+
 .copilot-pulse {
-  animation: floatIcon 3s ease-in-out infinite;
+  animation: floatIcon 1.2s ease-in-out 1;
 }
 
 .copilot-online-badge {

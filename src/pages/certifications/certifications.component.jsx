@@ -6,20 +6,20 @@ import "aos/dist/aos.css";
 import CertModal from "../../components/certifications/CertModal";
 
 // Import all certification images
-import AwsCloudPractitioner from "../../assets/img/certifications/aws-certified-cloud-practitioner.png";
-import AzureAdmin from "../../assets/img/certifications/microsoft-certified-azure-administrator-associate.2.png";
-import Ms365Fundamentals from "../../assets/img/certifications/microsoft-365-certified-fundamentals.png";
-import AzureAiFundamentals from "../../assets/img/certifications/microsoft-certified-azure-ai-fundamentals.png";
-import AzureDataFundamentals from "../../assets/img/certifications/microsoft-certified-azure-data-fundamentals.png";
-import AzureFundamentals from "../../assets/img/certifications/microsoft-certified-azure-fundamentals.png";
-import AzureNetworkEngineer from "../../assets/img/certifications/microsoft-certified-azure-network-engineer-associate.png";
-import AzureSecurityEngineer from "../../assets/img/certifications/microsoft-certified-azure-security-engineer-associate.png";
-import AzureSolutionsArchitect from "../../assets/img/certifications/microsoft-certified-azure-solutions-architect-expert.1.png";
-import CloudSkillsChampion from "../../assets/img/certifications/msus-cloud-skills-challenge-champion.png";
-import PowerPlatformFundamentals from "../../assets/img/certifications/microsoft-certified-power-platform-fundamentals.png";
-import SecurityFundamentals from "../../assets/img/certifications/microsoft-certified-security-compliance-and-identity-fundamentals.png";
-import DesigningSolutions from "../../assets/img/certifications/az-305-designing-microsoft-azure-infrastructure-solutions.png";
-import DevOpsEngineerExpert from "../../assets/img/certifications/microsoft-certified-devops-engineer-expert.png";
+import AwsCloudPractitioner from "../../assets/img/certifications/aws-certified-cloud-practitioner.webp";
+import AzureAdmin from "../../assets/img/certifications/microsoft-certified-azure-administrator-associate.2.webp";
+import Ms365Fundamentals from "../../assets/img/certifications/microsoft-365-certified-fundamentals.webp";
+import AzureAiFundamentals from "../../assets/img/certifications/microsoft-certified-azure-ai-fundamentals.webp";
+import AzureDataFundamentals from "../../assets/img/certifications/microsoft-certified-azure-data-fundamentals.webp";
+import AzureFundamentals from "../../assets/img/certifications/microsoft-certified-azure-fundamentals.webp";
+import AzureNetworkEngineer from "../../assets/img/certifications/microsoft-certified-azure-network-engineer-associate.webp";
+import AzureSecurityEngineer from "../../assets/img/certifications/microsoft-certified-azure-security-engineer-associate.webp";
+import AzureSolutionsArchitect from "../../assets/img/certifications/microsoft-certified-azure-solutions-architect-expert.1.webp";
+import CloudSkillsChampion from "../../assets/img/certifications/msus-cloud-skills-challenge-champion.webp";
+import PowerPlatformFundamentals from "../../assets/img/certifications/microsoft-certified-power-platform-fundamentals.webp";
+import SecurityFundamentals from "../../assets/img/certifications/microsoft-certified-security-compliance-and-identity-fundamentals.webp";
+import DesigningSolutions from "../../assets/img/certifications/az-305-designing-microsoft-azure-infrastructure-solutions.webp";
+import DevOpsEngineerExpert from "../../assets/img/certifications/microsoft-certified-devops-engineer-expert.webp";
 
 
 const Certifications = () => {
@@ -141,7 +141,7 @@ const Certifications = () => {
   return (
     <div id="certifications" className="py-5">
       <div className="cert-header">
-        <h1 className="pt-3 text-center font-details-b pb-5" data-aos="zoom-in">CERTIFICATIONS</h1>
+        <h2 className="pt-3 text-center font-details-b pb-5" data-aos="zoom-in">CERTIFICATIONS</h2>
       </div>
       
       <div className="marquee-container" data-aos="zoom-in">

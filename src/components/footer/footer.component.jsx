@@ -1,18 +1,16 @@
 import React from "react";
-// import{ useEffect }from "react";
+import { Link } from "react-router-dom";
 import "./footer.style.css";
 
-// import Aos from "aos";
-// import "aos/dist/aos.css";
-
 const FooterPanel = () => {
-  // useEffect(() => {
-  //   Aos.init({ duration: 3000 });
-  // }, []);
   return (
-    <div>
-      <div className="py-2 text-center footer-style">© FRANCIS CRUZ &nbsp; {new Date().getFullYear()}</div>
-    </div>
+    <footer className="py-3 text-center footer-style">
+      <div>© FRANCIS CRUZ &nbsp; {new Date().getFullYear()}</div>
+      <nav className="mt-1 d-flex justify-content-center gap-3" aria-label="Footer legal links">
+        <Link to="/privacy" className="text-info small mx-2">Privacy Policy</Link>
+        <Link to="/terms" className="text-info small mx-2">Terms &amp; Conditions</Link>
+      </nav>
+    </footer>
   );
 };
 

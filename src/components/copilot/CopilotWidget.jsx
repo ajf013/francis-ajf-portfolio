@@ -1,10 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./CopilotWidget.css";
 
-const API_KEY = import.meta.env.VITE_AZURE_OPENAI_KEY || "";
-const ENDPOINT = import.meta.env.VITE_AZURE_OPENAI_ENDPOINT || "https://fcruz-portfolio-openai.openai.azure.com/";
-const DEPLOYMENT = import.meta.env.VITE_AZURE_OPENAI_DEPLOYMENT || "gpt-5-mini";
-
 // Pre-defined local knowledge base for offline/fallback mode
 const LOCAL_KNOWLEDGE = {
   certifications: `Francis is a 10x Certified Azure Professional and Microsoft Certified Trainer (MCT). His core certifications include:
@@ -41,48 +37,49 @@ Try asking me questions like:
 - "How can I contact Francis?"`
 };
 
-const SYSTEM_PROMPT = `You are CruzOps Copilot, a highly professional AI assistant representing Francis Cruz (MCT), a Senior Project Engineer, Azure Architect, and DevOps specialist.
-Keep your answers brief, engaging, and friendly. Answer in the first person ("Francis has..." or "He did..."). Highlight his focus on automation, zero-trust cloud security, and FinOps (cost governance).
-Context:
-- Francis Ponnu Cruz I holds an M.Tech from BITS Pilani (2025) and works at Wipro / Woolworths Group.
-- He has 10+ certifications including Azure Solutions Architect Expert, Azure DevOps Engineer Expert, Azure Security/Network Associate, and MCT.
-- All portfolio projects listed (CloudSentry, CruzOps-AI, Azure Financial Insights, ATS Resume Analyzer, UniCompile, etc.) are his *personal and independent builds* developed to showcase his expertise. They are NOT official work projects created for Wipro or Woolworths.
-- Contact details: Email: fcruz1301@icloud.com, WhatsApp: +91 6379649461, LinkedIn: linkedin.com/in/ajf013-francis-cruz/`;
+const TOKEN_REGEX = /(https?:\/\/[^\s]+|www\.[^\s]+|linkedin\.com\/in\/[^\s/]+(?:\/[^\s]*)?|[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+|\+91\s?\d{10})/gi;
 
-const renderMessageText = (text) => {
-  // Regex to match URLs
-  const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|linkedin\.com\/in\/[^\s/]+(?:\/[^\s]*)?)/gi;
-  // Regex to match Emails
-  const emailRegex = /([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+)/gi;
-  // Regex to match WhatsApp phone patterns
-  const phoneRegex = /(\+91\s?\d{10})/gi;
-
-  let html = text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-
-  // Format URLs
-  html = html.replace(urlRegex, (url) => {
-    let href = url;
-    if (!url.match(/^https?:\/\//i)) {
-      href = 'https://' + url;
+const renderMessageTokens = (text) => {
+  const parts = text.split(TOKEN_REGEX);
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    if (/^\+91\s?\d{10}$/.test(part)) {
+      const cleanPhone = part.replace(/\s+/g, "").replace("+", "");
+      return (
+        <a
+          key={idx}
+          href={`https://api.whatsapp.com/send?phone=${cleanPhone}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="chat-link"
+        >
+          {part}
+        </a>
+      );
     }
-    return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="chat-link">${url}</a>`;
+    if (/^[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+$/.test(part)) {
+      return (
+        <a key={idx} href={`mailto:${part}`} className="chat-link">
+          {part}
+        </a>
+      );
+    }
+    if (/^(https?:\/\/|www\.|linkedin\.com\/in\/)/i.test(part)) {
+      const href = /^https?:\/\//i.test(part) ? part : `https://${part}`;
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="chat-link"
+        >
+          {part}
+        </a>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
   });
-
-  // Format Emails
-  html = html.replace(emailRegex, (email) => {
-    return `<a href="mailto:${email}" class="chat-link">${email}</a>`;
-  });
-
-  // Format Phone/WhatsApp
-  html = html.replace(phoneRegex, (phone) => {
-    const cleanPhone = phone.replace(/\s+/g, "");
-    return `<a href="https://api.whatsapp.com/send?phone=${cleanPhone.replace("+", "")}" target="_blank" rel="noopener noreferrer" class="chat-link">${phone}</a>`;
-  });
-
-  return { __html: html };
 };
 
 const CopilotWidget = () => {
@@ -110,6 +107,15 @@ const CopilotWidget = () => {
     }
   }, [messages, isTyping]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   const getFallbackResponse = (query) => {
     const q = query.toLowerCase();
     if (q.includes("cert") || q.includes("badge") || q.includes("mct") || q.includes("credential")) {
@@ -131,49 +137,41 @@ const CopilotWidget = () => {
   };
 
   const handleSendMessage = async (textToSend) => {
-    if (!textToSend.trim()) return;
+    const trimmed = textToSend.trim().slice(0, 500);
+    if (!trimmed) return;
 
-    const userMessage = { sender: "user", text: textToSend };
+    const userMessage = { sender: "user", text: trimmed };
     setMessages((prev) => [...prev, userMessage]);
     setInputVal("");
     setIsTyping(true);
 
     try {
-      const url = `${ENDPOINT.replace(/\/$/, "")}/openai/deployments/${DEPLOYMENT}/chat/completions?api-version=2024-02-15-preview`;
-      
-      const response = await fetch(url, {
+      const response = await fetch("/.netlify/functions/copilot", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "api-key": API_KEY
         },
         body: JSON.stringify({
-          messages: [
-            { role: "system", content: SYSTEM_PROMPT },
-            ...messages.map((m) => ({
-              role: m.sender === "user" ? "user" : "assistant",
-              content: m.text
-            })),
-            { role: "user", content: textToSend }
-          ],
-          max_tokens: 250,
-          temperature: 0.7
-        })
+          message: trimmed,
+          history: messages.slice(-8),
+        }),
       });
 
       if (!response.ok) {
-        throw new Error("Azure OpenAI response error");
+        throw new Error("Copilot function response error");
       }
 
       const data = await response.json();
-      const botResponse = data.choices[0].message.content;
-      setMessages((prev) => [...prev, { sender: "bot", text: botResponse }]);
+      if (!data.reply) {
+        throw new Error("Empty reply from Copilot");
+      }
+      setMessages((prev) => [...prev, { sender: "bot", text: data.reply }]);
     } catch (error) {
-      console.warn("Azure OpenAI API failed. Using fallback client engine.", error);
+      console.warn("Copilot proxy unavailable. Using fallback client engine.", error);
       setTimeout(() => {
-        const fallbackText = getFallbackResponse(textToSend);
+        const fallbackText = getFallbackResponse(trimmed);
         setMessages((prev) => [...prev, { sender: "bot", text: fallbackText }]);
-      }, 800);
+      }, 450);
     } finally {
       setIsTyping(false);
     }
@@ -218,11 +216,9 @@ const CopilotWidget = () => {
                 <div key={index} className={`message-bubble-wrapper ${m.sender}`}>
                   <div className={`message-bubble ${m.sender}`}>
                     {m.text.split("\n").map((para, i) => (
-                      <p 
-                        key={i} 
-                        className="m-0 mb-1" 
-                        dangerouslySetInnerHTML={renderMessageText(para)}
-                      />
+                      <p key={i} className="m-0 mb-1">
+                        {renderMessageTokens(para)}
+                      </p>
                     ))}
                   </div>
                 </div>
@@ -266,11 +262,13 @@ const CopilotWidget = () => {
               type="text"
               className="copilot-input"
               placeholder="Ask me something..."
+              maxLength={500}
+              aria-label="Ask CruzOps AI a question"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
               disabled={isTyping}
             />
-            <button type="submit" className="copilot-send-btn" disabled={!inputVal.trim() || isTyping}>
+            <button type="submit" className="copilot-send-btn" aria-label="Send message" disabled={!inputVal.trim() || isTyping}>
               <i className="fas fa-paper-plane"></i>
             </button>
           </form>

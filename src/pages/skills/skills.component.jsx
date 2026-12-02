@@ -37,9 +37,9 @@ const Skills = ({ activeSkill, setActiveSkill }) => {
 
   return (
     <div className="pt-3 pb-3" id="skills">
-      <h1 data-aos="zoom-in" className="text-center font-details-b pb-5">
+      <h2 data-aos="zoom-in" className="text-center font-details-b pb-5">
         TECH SKILLS
-      </h1>
+      </h2>
 
       {/* Upper Row - Scrolls Left */}
       <div data-aos="zoom-in" className="skill-marquee-container mb-4">

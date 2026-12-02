@@ -32,7 +32,7 @@ import L_AWS from "../../assets/img/skills/aws.svg";
 import L_ALIBABA from "../../assets/img/skills/alibaba-cloud.svg";
 
 /* ===== Code Editors ====== */
-import L_ANTIGRAVITY from "../../assets/img/skills/antigravity.svg";
+import L_ANTIGRAVITY from "../../assets/img/skills/antigravity.webp";
 
 /* ===== DevOps ===== */
 import L_AZURE_DEVOPS from "../../assets/img/skills/azure-devops.svg";

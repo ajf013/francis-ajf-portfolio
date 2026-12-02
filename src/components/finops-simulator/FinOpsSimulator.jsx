@@ -230,9 +230,9 @@ const FinOpsSimulator = () => {
 
   return (
     <div id="finops-simulator" className="py-5 finops-section">
-      <h1 data-aos="zoom-in" className="text-center font-details-b pb-5">
+      <h2 data-aos="zoom-in" className="text-center font-details-b pb-5">
         FINOPS COST SIMULATOR
-      </h1>
+      </h2>
       
       <div className="container" data-aos="fade-up">
         {/* Entra ID Authentication Banner */}

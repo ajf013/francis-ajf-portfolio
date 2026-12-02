@@ -12,18 +12,18 @@ import "./about.style.css";
 
 const About = () => {
   useEffect(() => {
-    Aos.init({ duration: 1500 });
+    Aos.init({ duration: 600, once: true });
   }, []);
 
   return (
     <div id="about" className="py-5">
-      <h1 data-aos="zoom-in" className="text-center font-details pb-5">ABOUT ME</h1>
+      <h2 data-aos="zoom-in" className="text-center font-details pb-5">ABOUT ME</h2>
       <Container>
         <Row className="align-items-center">
           {/* Profile Image Column */}
           <Col xs={12} lg={5} className="mb-5 mb-lg-0" data-aos="zoom-in">
             <div className="profile-wrapper">
-              <Image className="profile" alt="profile" src={Profile} fluid />
+              <Image className="profile" alt="Francis Cruz portrait" src={Profile} fluid loading="lazy" />
             </div>
           </Col>
 

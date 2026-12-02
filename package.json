@@ -27,6 +27,7 @@
     "react-dom": "^18.2.0",
     "react-parallax": "^3.3.0",
     "react-parallax-tilt": "^1.7.315",
+    "react-router-dom": "^7.18.7",
     "react-share": "^4.4.0",
     "react-tsparticles": "^2.12.2",
     "react-typing-effect": "^2.0.5",
