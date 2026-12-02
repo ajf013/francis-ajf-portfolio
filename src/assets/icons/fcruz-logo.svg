@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fcGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64d2ff" />
+      <stop offset="50%" stop-color="#0a84ff" />
+      <stop offset="100%" stop-color="#5e5ce6" />
+    </linearGradient>
+    <linearGradient id="fcStroke" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64d2ff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#bf5af2" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+
+  <!-- Hexagonal Cloud-Node Emblem -->
+  <path
+    d="M32 4L56 18V46L32 60L8 46V18L32 4Z"
+    fill="#0c1224"
+    stroke="url(#fcStroke)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 9L51 20V44L32 55L13 44V20L32 9Z"
+    fill="url(#fcGrad)"
+    fill-opacity="0.14"
+  />
+
+  <!-- Stylized Geometric F -->
+  <path
+    d="M21 22H35M21 22V42M21 32H31"
+    stroke="#ffffff"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Stylized Geometric C -->
+  <path
+    d="M44 24.5C42.2 22.8 39.8 22 37.5 22.4C33.8 23.1 31.8 27.2 31.8 32C31.8 36.8 33.8 40.9 37.5 41.6C39.8 42 42.2 41.2 44 39.5"
+    stroke="url(#fcGrad)"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+
+  <!-- Accent Node Dot -->
+  <circle cx="46" cy="18" r="2.6" fill="#64d2ff" />
+</svg>

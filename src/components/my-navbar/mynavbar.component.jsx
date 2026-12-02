@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import FcruzLogo from "../../assets/icons/fcruz-logo.svg";
 import "./mynavbar.style.css";
 
 const NAV_ITEMS = [
@@ -28,8 +29,10 @@ const MyNavbar = () => {
       <header className="custom-navbar">
         <div className="custom-navbar-inner">
           <a href="/#home" className="brand-mark" aria-label="Francis Cruz Home">
-            <span className="brand-monogram">FC</span>
-            <span className="brand-text">fcruz.org</span>
+            <img src={FcruzLogo} alt="fcruz.org logo" className="brand-logo-svg" />
+            <span className="brand-text">
+              fcruz<span className="brand-tld">.org</span>
+            </span>
           </a>
 
           {/* Desktop Navigation */}
@@ -70,7 +73,7 @@ const MyNavbar = () => {
       >
         <div className="mobile-drawer-header">
           <span className="brand-mark">
-            <span className="brand-monogram">FC</span>
+            <img src={FcruzLogo} alt="" className="brand-logo-svg" />
             <span className="brand-text">Francis Cruz</span>
           </span>
           <button
