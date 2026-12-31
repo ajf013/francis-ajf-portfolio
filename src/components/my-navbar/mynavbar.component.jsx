@@ -1,22 +1,62 @@
 import React, { useState, useEffect } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import FcruzLogo from "../../assets/icons/fcruz-logo.svg";
 import "./mynavbar.style.css";
 
 const NAV_ITEMS = [
-  { href: "/#home", label: "Home", icon: "fas fa-home" },
-  { href: "/#about", label: "About", icon: "fas fa-user" },
-  { href: "/#skills", label: "Skills", icon: "fas fa-layer-group" },
-  { href: "/#experience", label: "Experience", icon: "fas fa-briefcase" },
-  { href: "/#projects", label: "Projects", icon: "fas fa-code" },
-  { href: "/#certifications", label: "Certifications", icon: "fas fa-certificate" },
-  { href: "/#contact", label: "Contact", icon: "fas fa-envelope" },
+  { href: "/#home", id: "home", label: "Home", icon: "fas fa-home" },
+  { href: "/#experience", id: "experience", label: "Experience", icon: "fas fa-briefcase" },
+  { href: "/#roles", id: "roles", label: "Roles", icon: "fas fa-cubes" },
+  { href: "/#skills", id: "skills", label: "Skills", icon: "fas fa-layer-group" },
+  { href: "/#projects", id: "projects", label: "Projects", icon: "fas fa-code" },
+  { href: "/#finops", id: "finops", label: "FinOps", icon: "fas fa-chart-line" },
+  { href: "/#certifications", id: "certifications", label: "Certs", icon: "fas fa-certificate" },
 ];
 
 const MyNavbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("home");
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    if (!drawerOpen) return;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = [...NAV_ITEMS.map((i) => i.id), "contact"];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
     const onKeyDown = (e) => {
       if (e.key === "Escape") setDrawerOpen(false);
     };
@@ -26,22 +66,32 @@ const MyNavbar = () => {
 
   return (
     <>
-      <header className="custom-navbar">
+      <header className={`custom-navbar ${scrolled ? "scrolled" : ""}`}>
         <div className="custom-navbar-inner">
           <a href="/#home" className="brand-mark" aria-label="Francis Cruz Home">
             <img src={FcruzLogo} alt="fcruz.org logo" className="brand-logo-svg" />
             <span className="brand-text">
-              fcruz<span className="brand-tld">.org</span>
+              Francis <span className="brand-tld">Cruz</span>
             </span>
           </a>
 
           {/* Desktop Navigation */}
           <nav className="desktop-nav" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href} className="nav-link">
+              <a
+                key={item.href}
+                href={item.href}
+                className={`nav-link ${activeId === item.id ? "active" : ""}`}
+              >
                 {item.label}
               </a>
             ))}
+            <a
+              href="/#contact"
+              className={`nav-cta-pill ${activeId === "contact" ? "active" : ""}`}
+            >
+              Let&apos;s talk
+            </a>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -56,6 +106,13 @@ const MyNavbar = () => {
             <span></span>
           </button>
         </div>
+
+        {/* Live Scroll Progress Bar */}
+        <motion.div
+          className="nav-scroll-progress"
+          style={{ scaleX: smoothProgress }}
+          aria-hidden="true"
+        />
       </header>
 
       {/* Mobile Slide-Over Glass Drawer */}
@@ -91,7 +148,7 @@ const MyNavbar = () => {
             <a
               key={item.href}
               href={item.href}
-              className="mobile-drawer-link"
+              className={`mobile-drawer-link ${activeId === item.id ? "active" : ""}`}
               onClick={() => setDrawerOpen(false)}
             >
               <i className={item.icon} aria-hidden="true"></i>
@@ -106,7 +163,7 @@ const MyNavbar = () => {
             className="mobile-drawer-cta"
             onClick={() => setDrawerOpen(false)}
           >
-            Let&apos;s Talk
+            Let&apos;s talk
           </a>
         </div>
       </aside>

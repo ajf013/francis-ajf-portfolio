@@ -1,27 +1,44 @@
 /* --------------------
-   DESIGN TOKENS & VARIABLES
+   AZURE ELECTRIC DESIGN TOKENS
 -------------------- */
 :root {
-  /* iOS System Colors - Dark Mode Inspired */
+  --bg-base: #05070d;
+  --bg-elevated: #080d1a;
+  --azure-primary: #0a84ff;
+  --azure-primary-rgb: 10, 132, 255;
+  --azure-cyan: #38bdf8;
+  --azure-cyan-rgb: 56, 189, 248;
+  --azure-ice: #64d2ff;
+  --azure-ice-rgb: 100, 210, 255;
+  --azure-deep: #06204a;
+  --azure-indigo: #2563eb;
+
+  /* Backward-compatible aliases */
   --ios-blue: #0a84ff;
   --ios-blue-rgb: 10, 132, 255;
   --ios-teal: #64d2ff;
   --ios-teal-rgb: 100, 210, 255;
-  --ios-indigo: #5e5ce6;
-  --ios-indigo-rgb: 94, 92, 230;
-  --ios-purple: #bf5af2;
-  --ios-pink: #ff375f;
+  --ios-indigo: #38bdf8;
+  --ios-indigo-rgb: 56, 189, 248;
+  --ios-purple: #0ea5e9;
+  --ios-pink: #38bdf8;
   --ios-green: #30d158;
   --ios-red: #ff453a;
   --ios-yellow: #ffd60a;
-  
-  /* Glossy Card Styling */
-  --glass-bg: rgba(15, 20, 35, 0.45);
-  --glass-bg-hover: rgba(25, 30, 50, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-border-highlight: rgba(255, 255, 255, 0.25);
-  --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.35);
-  --glass-blur: blur(24px) saturate(190%);
+
+  /* Dark Glass Surfaces */
+  --glass-bg: rgba(10, 16, 30, 0.56);
+  --glass-bg-hover: rgba(14, 24, 46, 0.72);
+  --glass-border: rgba(56, 189, 248, 0.16);
+  --glass-border-highlight: rgba(100, 210, 255, 0.34);
+  --glass-shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
+  --glass-glow: 0 0 36px rgba(10, 132, 255, 0.18);
+  --glass-blur: blur(22px) saturate(165%);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* --------------------
@@ -30,23 +47,39 @@
 html,
 body {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
-  background-color: #080612 !important;
+  background-color: var(--bg-base) !important;
 }
 
 body {
   margin: 0;
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #ffffff;
+  color: #e4e8f1;
   position: relative;
   min-height: 100vh;
 }
 
+h1, h2, h3, h4, .font-details-b {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.eyebrow-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--azure-ice);
+  margin-bottom: 0.65rem;
+  display: inline-block;
+}
+
 /* --------------------
-   DYNAMIC GLOWING ORBS BACKGROUND
+   AMBIENT AZURE GLOW ORBS
 -------------------- */
 .glow-orb-container {
   position: fixed;
@@ -57,56 +90,68 @@ body {
   z-index: -2;
   pointer-events: none;
   overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.12) 0%, transparent 55%), var(--bg-base);
 }
 
 .glow-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.35;
+  filter: blur(130px);
+  opacity: 0.28;
   mix-blend-mode: screen;
-  animation: drift 25s infinite alternate ease-in-out;
+  animation: drift 28s infinite alternate ease-in-out;
 }
 
 .glow-orb-1 {
-  width: 45vw;
-  height: 45vw;
-  background: radial-gradient(circle, rgba(100, 210, 255, 0.6) 0%, rgba(100, 210, 255, 0) 70%);
-  top: -10%;
+  width: 48vw;
+  height: 48vw;
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.55) 0%, rgba(10, 132, 255, 0) 70%);
+  top: -12%;
   left: -10%;
-  animation-duration: 22s;
+  animation-duration: 24s;
 }
 
 .glow-orb-2 {
-  width: 55vw;
-  height: 55vw;
-  background: radial-gradient(circle, rgba(191, 90, 242, 0.5) 0%, rgba(191, 90, 242, 0) 70%);
-  bottom: -15%;
-  right: -10%;
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(56, 189, 248, 0) 70%);
+  bottom: -16%;
+  right: -12%;
   animation-duration: 32s;
   animation-delay: -5s;
 }
 
 .glow-orb-3 {
-  width: 40vw;
-  height: 40vw;
-  background: radial-gradient(circle, rgba(255, 55, 95, 0.4) 0%, rgba(255, 55, 95, 0) 70%);
-  top: 30%;
-  left: 35%;
-  animation-duration: 27s;
+  width: 36vw;
+  height: 36vw;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.4) 0%, rgba(37, 99, 235, 0) 70%);
+  top: 34%;
+  left: 32%;
+  animation-duration: 29s;
   animation-delay: -10s;
 }
 
 @keyframes drift {
   0% {
-    transform: translate(0, 0) scale(1) rotate(0deg);
+    transform: translate(0, 0) scale(1);
   }
   50% {
-    transform: translate(8vw, -8vh) scale(1.15) rotate(180deg);
+    transform: translate(6vw, -6vh) scale(1.12);
   }
   100% {
-    transform: translate(-4vw, 4vh) scale(0.9) rotate(360deg);
+    transform: translate(-4vw, 4vh) scale(0.92);
   }
+}
+
+.electric-section-shell {
+  padding: 68px 0 44px;
+  position: relative;
+  z-index: 5;
+}
+
+#projects .font-details-b,
+#finops .font-details-b {
+  display: none;
 }
 
 /* --------------------
@@ -119,12 +164,12 @@ body {
   border: 1px solid var(--glass-border);
   border-top: 1px solid var(--glass-border-highlight);
   border-radius: 24px;
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
     var(--glass-shadow);
   padding: 45px 35px;
   margin: 50px auto;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
   position: relative;
   z-index: 10;
 }
@@ -135,31 +180,29 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 50%;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+  height: 45%;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 0%, rgba(56, 189, 248, 0) 100%);
   pointer-events: none;
 }
 
 .container-box:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  border-top-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.2),
-    0 20px 50px rgba(0, 0, 0, 0.45);
+  border-color: rgba(56, 189, 248, 0.28);
+  border-top-color: rgba(100, 210, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    var(--glass-glow),
+    0 20px 54px rgba(0, 0, 0, 0.52);
 }
-
-
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-family: var(--font-mono);
 }
 
-/* WCAG AA contrast uplift for muted text on dark glass */
 .text-white-50 {
-  color: rgba(255, 255, 255, 0.78) !important;
+  color: rgba(226, 232, 240, 0.76) !important;
 }
 
-/* Reserve digit space on dynamic counters */
 .finops-section .cost-value,
 .finops-section .savings-value,
 .finops-section .metric-value,
@@ -168,11 +211,18 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile press feedback */
 .btn:active,
 .project-btn:active,
 .role-badge:active {
   transform: scale(0.97);
+}
+
+@media (max-width: 767px) {
+  .container-box {
+    padding: 28px 18px;
+    margin: 28px auto;
+    border-radius: 20px;
+  }
 }
 
 /* Respect user reduced-motion preferences */

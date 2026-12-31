@@ -1,19 +1,18 @@
 import React, { useState, Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
-import { Parallax } from "react-parallax";
+import { MotionConfig } from "framer-motion";
 import Container from "react-bootstrap/Container";
 
-import Skills from "./pages/skills/skills.component";
 import MyNavbar from "./components/my-navbar/mynavbar.component";
-import MyCarousal from "./components/my-carousal/my-carousal.component";
-import About from "./pages/about/about.components";
+import ScrollHero from "./components/scroll-hero/ScrollHero";
+import ScrollExperience from "./components/scroll-experience/ScrollExperience";
+import ScrollRoles from "./components/scroll-roles/ScrollRoles";
+import ScrollSkills from "./components/scroll-skills/ScrollSkills";
 import Contact from "./pages/contact-form/contact-form.component";
 import FooterPanel from "./components/footer/footer.component";
-import Experience from "./pages/experience/experience.component";
 import CopilotWidget from "./components/copilot/CopilotWidget";
 import CookieConsent from "./components/cookie-consent/CookieConsent";
 
-import backgroundImage from "./assets/img/parallex/background.webp";
 import "./App.css";
 
 const ProjectTimeLine = lazy(() => import("./components/projects-timeline/project-timeline.component"));
@@ -29,66 +28,55 @@ const SectionFallback = () => (
 
 const HomePage = ({ activeSkill, setActiveSkill }) => (
   <>
-    <MyCarousal />
+    {/* Stage 1 & 2: Full-bleed Hero morphing into glowing Portrait + SVG Connector Cards */}
+    <ScrollHero />
 
-    <div>
-      <Container className="container-box rounded fade-up">
-        <About />
-      </Container>
-    </div>
+    {/* Stage 3: Scroll-Driven Chronometer Experience Timeline */}
+    <ScrollExperience />
 
-    <div>
-      <Container className="container-box rounded fade-up">
-        <Skills activeSkill={activeSkill} setActiveSkill={setActiveSkill} />
-      </Container>
-    </div>
+    {/* Stage 4: 3D Curved Spotlight Roles Stage */}
+    <ScrollRoles />
 
-    <div>
-      <Parallax
-        blur={{ min: -30, max: 30 }}
-        bgImage={backgroundImage}
-        bgImageAlt=""
-        strength={-200}
-      >
-        <div style={{ background: "rgba(10, 15, 30, 0.7)", padding: "40px 0" }}>
-          <Container className="container-box rounded slide-up">
-            <hr />
-            <Experience />
-          </Container>
+    {/* Stage 5: Energy-Ribbon Official Azure + Engineering Skills */}
+    <ScrollSkills activeSkill={activeSkill} setActiveSkill={setActiveSkill} />
+
+    {/* Projects Showcase */}
+    <section id="projects" className="electric-section-shell">
+      <Container>
+        <div className="text-center mb-4">
+          <span className="eyebrow-label">Selected Work</span>
+          <h2 className="scroll-section-heading">Projects in production.</h2>
         </div>
-      </Parallax>
-    </div>
-
-    <div>
-      <Container className="container-box rounded fade-up">
         <Suspense fallback={<SectionFallback />}>
           <ProjectTimeLine activeSkill={activeSkill} />
         </Suspense>
       </Container>
-    </div>
+    </section>
 
-    <div>
-      <Container className="container-box rounded fade-up">
+    {/* Interactive FinOps Cost Simulator */}
+    <section id="finops" className="electric-section-shell">
+      <Container>
+        <div className="text-center mb-4">
+          <span className="eyebrow-label">Interactive Tool</span>
+          <h2 className="scroll-section-heading">FinOps Cost Simulator.</h2>
+        </div>
         <Suspense fallback={<SectionFallback />}>
           <FinOpsSimulator />
         </Suspense>
       </Container>
-    </div>
+    </section>
 
-    <div id="certifications">
-      <Container className="container-box rounded fade-up">
+    {/* Certifications */}
+    <section id="certifications" className="electric-section-shell">
+      <Container>
         <Suspense fallback={<SectionFallback />}>
           <Certifications />
         </Suspense>
       </Container>
-    </div>
+    </section>
 
-    <div>
-      <Container className="container-box rounded fade-up">
-        <hr />
-        <Contact />
-      </Container>
-    </div>
+    {/* Stage 6: Split Interactive Contact Card */}
+    <Contact />
   </>
 );
 
@@ -96,32 +84,33 @@ const App = () => {
   const [activeSkill, setActiveSkill] = useState(null);
 
   return (
-    <div className="App" style={{ position: "relative" }}>
-      <div className="glow-orb-container" aria-hidden="true">
-        <div className="glow-orb glow-orb-1"></div>
-        <div className="glow-orb glow-orb-2"></div>
-        <div className="glow-orb glow-orb-3"></div>
+    <MotionConfig reducedMotion="user">
+      <div className="App" style={{ position: "relative" }}>
+        <div className="glow-orb-container" aria-hidden="true">
+          <div className="glow-orb glow-orb-1"></div>
+          <div className="glow-orb glow-orb-2"></div>
+          <div className="glow-orb glow-orb-3"></div>
+        </div>
+
+        <MyNavbar />
+
+        <Suspense fallback={<SectionFallback />}>
+          <Routes>
+            <Route
+              path="/"
+              element={<HomePage activeSkill={activeSkill} setActiveSkill={setActiveSkill} />}
+            />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsAndConditions />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+
+        <FooterPanel />
+        <CopilotWidget />
+        <CookieConsent />
       </div>
-
-      <MyNavbar />
-
-      <Suspense fallback={<SectionFallback />}>
-        <Routes>
-          <Route
-            path="/"
-            element={<HomePage activeSkill={activeSkill} setActiveSkill={setActiveSkill} />}
-          />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<TermsAndConditions />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-
-      <hr />
-      <FooterPanel />
-      <CopilotWidget />
-      <CookieConsent />
-    </div>
+    </MotionConfig>
   );
 };
 

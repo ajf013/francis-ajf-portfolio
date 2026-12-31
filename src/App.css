@@ -1,12 +1,13 @@
 /* --------------------
-   GLOBAL OVERFLOW FIX
+   GLOBAL OVERFLOW SAFETY
+   Use clip instead of hidden so position: sticky stages stay pinned!
 -------------------- */
 
 html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -14,7 +15,7 @@ body {
 .App {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* --------------------
@@ -31,7 +32,7 @@ body {
 -------------------- */
 
 [data-aos] {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* --------------------
@@ -52,5 +53,5 @@ iframe {
 .titleMessage,
 .heading {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
