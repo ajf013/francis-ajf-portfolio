@@ -122,6 +122,7 @@ const RibbonTile = ({ tile, progress, activeSkill, onSelect }) => {
 
 const ScrollSkills = ({ activeSkill, setActiveSkill }) => {
   const sectionRef = useRef(null);
+  const mobileGridRef = useRef(null);
   const prefersReduced = useReducedMotion();
   const [showAll, setShowAll] = useState(false);
 
@@ -135,6 +136,18 @@ const ScrollSkills = ({ activeSkill, setActiveSkill }) => {
     damping: 26,
     restDelta: 0.001,
   });
+
+  const { scrollYProgress: mobileSkillsScroll } = useScroll({
+    target: mobileGridRef,
+    offset: ["start 85%", "end 65%"],
+  });
+  const mobileRibbonProgress = useSpring(mobileSkillsScroll, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
+  });
+  const mobileOrbX = useTransform(mobileRibbonProgress, (p) => 100 + Math.sin(p * Math.PI * 4) * 72);
+  const mobileOrbY = useTransform(mobileRibbonProgress, [0, 1], [0, 1000]);
 
   // Approximate leading orb traveling left -> right along the sine curve
   const orbX = useTransform(smoothProgress, [0.05, 0.95], [40, 1160]);
@@ -312,27 +325,81 @@ const ScrollSkills = ({ activeSkill, setActiveSkill }) => {
         </div>
       )}
 
-      {/* Mobile / Reduced Motion Grid (never rendered simultaneously with desktop sticky stage) */}
+      {/* Mobile Live Scroll Ribbon / Reduced Motion Grid */}
       <div className={`skills-fallback-grid-wrap ${prefersReduced ? "force-show" : ""}`}>
-        <div className="text-center mb-4">
+        <div className="text-center mb-4 position-relative" style={{ zIndex: 2 }}>
           <span className="eyebrow-label">What I Know</span>
           <h2 className="scroll-section-heading">Every layer, in production.</h2>
+          <p className="scroll-section-sub">
+            Official Azure services &amp; modern engineering stack — tap any tile to filter matching projects.
+          </p>
         </div>
-        <div className="skills-compact-grid">
-          {ALL_GRID_ITEMS.map((item) => {
-            const isSelected = activeSkill?.skillName === item.skillName;
-            return (
-              <button
-                key={item.skillName}
-                type="button"
-                className={`skills-compact-tile ${isSelected ? "selected" : ""}`}
-                onClick={() => handleSelect(item)}
-              >
-                <img src={item.imgSrc} alt={item.skillName} />
-                <span>{item.skillName}</span>
-              </button>
-            );
-          })}
+        <div ref={mobileGridRef} className="skills-mobile-stage">
+          {!prefersReduced && (
+            <svg
+              className="skills-mobile-ribbon-svg"
+              viewBox="0 0 200 1000"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="mobileRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#0a84ff" />
+                  <stop offset="50%" stopColor="#38bdf8" />
+                  <stop offset="100%" stopColor="#e0f2fe" />
+                </linearGradient>
+                <filter id="mobileRibbonGlow" x="-40%" y="-10%" width="180%" height="120%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                d="M 100 0 C 185 125, 15 250, 100 375 C 185 500, 15 625, 100 750 C 185 875, 100 940, 100 1000"
+                fill="none"
+                stroke="rgba(56, 189, 248, 0.14)"
+                strokeWidth="2.5"
+              />
+              <motion.path
+                d="M 100 0 C 185 125, 15 250, 100 375 C 185 500, 15 625, 100 750 C 185 875, 100 940, 100 1000"
+                fill="none"
+                stroke="url(#mobileRibbonGrad)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                filter="url(#mobileRibbonGlow)"
+                style={{ pathLength: mobileRibbonProgress }}
+              />
+              <motion.circle
+                cx={mobileOrbX}
+                cy={mobileOrbY}
+                r="8"
+                fill="#e0f2fe"
+                filter="url(#mobileRibbonGlow)"
+              />
+            </svg>
+          )}
+          <div className="skills-compact-grid position-relative" style={{ zIndex: 2 }}>
+            {ALL_GRID_ITEMS.map((item, idx) => {
+              const isSelected = activeSkill?.skillName === item.skillName;
+              return (
+                <motion.button
+                  key={item.skillName}
+                  type="button"
+                  className={`skills-compact-tile ${isSelected ? "selected" : ""}`}
+                  onClick={() => handleSelect(item)}
+                  initial={prefersReduced ? false : { opacity: 0.28, y: 18, scale: 0.94 }}
+                  whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: (idx % 3) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <img src={item.imgSrc} alt={item.skillName} />
+                  <span>{item.skillName}</span>
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

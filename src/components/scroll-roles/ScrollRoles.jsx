@@ -58,6 +58,7 @@ const ROLES = [
 
 const ScrollRoles = () => {
   const wrapperRef = useRef(null);
+  const mobileGridRef = useRef(null);
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -66,7 +67,17 @@ const ScrollRoles = () => {
     offset: ["start start", "end end"],
   });
 
+  const { scrollYProgress: mobileRolesProgress } = useScroll({
+    target: mobileGridRef,
+    offset: ["start 85%", "end 65%"],
+  });
+
   useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const idx = Math.min(ROLES.length - 1, Math.max(0, Math.floor(v * ROLES.length)));
+    if (idx !== activeIndex) setActiveIndex(idx);
+  });
+
+  useMotionValueEvent(mobileRolesProgress, "change", (v) => {
     const idx = Math.min(ROLES.length - 1, Math.max(0, Math.floor(v * ROLES.length)));
     if (idx !== activeIndex) setActiveIndex(idx);
   });
@@ -141,25 +152,48 @@ const ScrollRoles = () => {
         </div>
       )}
 
-      {/* Mobile / Reduced Motion Fallback */}
+      {/* Mobile Live Scroll / Reduced Motion Layout */}
       <div className={`roles-fallback-wrap ${prefersReduced ? "force-show" : ""}`}>
-        <div className="text-center mb-4">
+        <div className="roles-mobile-header text-center mb-4">
           <span className="eyebrow-label">Cloud Architect &amp; MCT</span>
           <h2 className="scroll-section-heading">One job title. Many roles.</h2>
-        </div>
-        <div className="roles-fallback-grid">
-          {ROLES.map((role) => (
-            <div key={role.id} className="role-spotlight-card static">
-              <div className="role-card-top">
-                <div className="role-icon-box">
-                  <img src={role.icon} alt={role.title} />
-                </div>
-                <span className="role-metric-pill">{role.metric}</span>
-              </div>
-              <h3>{role.title}</h3>
-              <p>{role.desc}</p>
+          {!prefersReduced && (
+            <div className="roles-mobile-progress" aria-hidden="true">
+              <motion.div
+                className="roles-mobile-progress-fill"
+                style={{ scaleX: mobileRolesProgress }}
+              />
             </div>
-          ))}
+          )}
+        </div>
+        <div ref={mobileGridRef} className="roles-fallback-grid">
+          {ROLES.map((role, idx) => {
+            const isSpotlight = !prefersReduced && idx === activeIndex;
+            return (
+              <motion.div
+                key={role.id}
+                className={`role-spotlight-card static ${isSpotlight ? "mobile-active" : ""}`}
+                initial={prefersReduced ? false : { opacity: 0.35, y: 24, scale: 0.96 }}
+                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, scale: isSpotlight ? 1.02 : 1 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="role-card-top">
+                  <div className="role-icon-box">
+                    <img src={role.icon} alt={role.title} />
+                  </div>
+                  <span className="role-metric-pill">{role.metric}</span>
+                </div>
+                <h3>{role.title}</h3>
+                <p>{role.desc}</p>
+                {role.ctaHref && (
+                  <a href={role.ctaHref} className="role-card-cta">
+                    Open FinOps Simulator →
+                  </a>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

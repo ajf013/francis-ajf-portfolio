@@ -115,6 +115,20 @@ const ScrollHero = () => {
     { opacity: c3Opacity, x: c3X },
   ];
 
+  // Mobile live scroll-linked animations
+  const mobileHeroProgress = useSpring(
+    useScroll({
+      target: wrapperRef,
+      offset: ["start start", "end end"],
+    }).scrollYProgress,
+    { stiffness: 140, damping: 26, restDelta: 0.001 }
+  );
+  const mobilePortraitScale = useTransform(mobileHeroProgress, [0, 0.55], [1, 0.9]);
+  const mobilePortraitY = useTransform(mobileHeroProgress, [0, 0.55], [0, -18]);
+  const mobileTitleY = useTransform(mobileHeroProgress, [0, 0.45], [0, -24]);
+  const mobileTitleOpacity = useTransform(mobileHeroProgress, [0, 0.65], [1, 0.65]);
+  const mobileRailScaleY = useTransform(mobileHeroProgress, [0.18, 0.95], [0, 1]);
+
   // Static reduced-motion / mobile fallback
   if (prefersReduced) {
     return (
@@ -289,39 +303,87 @@ const ScrollHero = () => {
         </div>
       </div>
 
-      {/* Mobile Clean Layout (shown < 992px) */}
+      {/* Mobile Live Scroll Layout (shown < 992px) */}
       <div className="hero-mobile-layout">
-        <div className="hero-mobile-eyebrow">Azure Solutions Architect &amp; MCT</div>
-        <h1 className="hero-mobile-title">FRANCIS CRUZ</h1>
-        <div className="hero-mobile-card">
+        <div className="hero-radial-aura" aria-hidden="true" />
+        <motion.div
+          className="hero-mobile-eyebrow"
+          style={{ y: mobileTitleY, opacity: mobileTitleOpacity }}
+        >
+          Azure Solutions Architect &amp; MCT
+        </motion.div>
+        <motion.h1
+          className="hero-mobile-title"
+          style={{ y: mobileTitleY, opacity: mobileTitleOpacity }}
+        >
+          FRANCIS CRUZ
+        </motion.h1>
+        <motion.div
+          className="hero-mobile-card"
+          style={{ scale: mobilePortraitScale, y: mobilePortraitY }}
+        >
           <img src={ProfileImg} alt="Francis Cruz" className="hero-portrait-img" />
-        </div>
+          <div className="hero-portrait-scrim" aria-hidden="true" />
+          <span className="hero-mobile-node-dot" aria-hidden="true" />
+        </motion.div>
         <div className="hero-mobile-pills">
-          {FLOATING_PILLS.map((pill) => (
-            <a key={pill.label} href={pill.href} className="hero-floating-pill mobile">
+          {FLOATING_PILLS.map((pill, i) => (
+            <motion.a
+              key={pill.label}
+              href={pill.href}
+              className="hero-floating-pill mobile"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+            >
               <img src={pill.icon} alt="" />
               <span>{pill.label}</span>
-            </a>
+            </motion.a>
           ))}
         </div>
-        <div className="hero-summary-stack">
-          {SUMMARY_CARDS.map((card) => (
-            <a key={card.eyebrow} href={card.href} className="hero-summary-card">
-              <div className="summary-card-top">
-                <span className="summary-card-eyebrow">{card.eyebrow}</span>
-                <span className="summary-card-arrow" aria-hidden="true">→</span>
-              </div>
-              <div className="summary-card-body">
-                <div className="summary-card-icon-wrap">
-                  <img src={card.icon} alt="" className="summary-card-icon" />
+        <div className="hero-mobile-connector-stack">
+          <div className="hero-mobile-rail" aria-hidden="true">
+            <motion.div
+              className="hero-mobile-rail-fill"
+              style={{ scaleY: mobileRailScaleY }}
+            />
+          </div>
+          <div className="hero-summary-stack">
+            {SUMMARY_CARDS.map((card, i) => (
+              <motion.a
+                key={card.eyebrow}
+                href={card.href}
+                className="hero-summary-card hero-mobile-summary-card"
+                initial={{ opacity: 0.35, x: 20, scale: 0.97 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.35 }}
+                transition={{ duration: 0.45, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <span className="hero-mobile-card-dot" aria-hidden="true" />
+                <div className="summary-card-top">
+                  <span className="summary-card-eyebrow">{card.eyebrow}</span>
+                  <span className="summary-card-arrow" aria-hidden="true">→</span>
                 </div>
-                <div>
-                  <div className="summary-card-title">{card.title}</div>
-                  <div className="summary-card-sub">{card.subtitle}</div>
+                <div className="summary-card-body">
+                  <div className="summary-card-icon-wrap">
+                    <img src={card.icon} alt="" className="summary-card-icon" />
+                  </div>
+                  <div>
+                    <div className="summary-card-title">{card.title}</div>
+                    <div className="summary-card-sub">{card.subtitle}</div>
+                    {card.icons && (
+                      <div className="summary-mini-icons">
+                        {card.icons.map((ic) => (
+                          <img key={ic.alt} src={ic.src} alt={ic.alt} title={ic.alt} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </a>
-          ))}
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

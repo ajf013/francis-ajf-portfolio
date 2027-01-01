@@ -4,6 +4,8 @@
     row-gap: 56px;
     column-gap: 24px;
     padding: 16px 0;
+    width: 100%;
+    max-width: 100%;
 }
 
 /* Hide legacy inner heading since electric section shell renders unified header */
@@ -13,7 +15,10 @@
 }
 
 .project-card-container {
+    width: 100%;
+    max-width: 100%;
     height: 100%;
+    min-width: 0;
 }
 
 .project-card {
@@ -158,6 +163,9 @@
     flex-direction: column;
     align-items: center;
     margin-bottom: 20px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .project-card-title-external {
@@ -181,20 +189,37 @@
 }
 
 @media (max-width: 768px) {
+    #projects {
+        padding-left: 0;
+        padding-right: 0;
+    }
     .project-card-title-external {
         display: none;
     }
     .project-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 28px;
+        column-gap: 0;
+    }
+    .project-item-wrapper {
+        margin-bottom: 0;
     }
     .project-card {
+        width: 100%;
+        max-width: 100%;
         height: auto;
+        min-height: 0;
+        aspect-ratio: auto;
         display: flex;
         flex-direction: column;
         border-radius: 20px;
     }
     .project-image {
-        height: 200px;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        max-height: 220px;
+        object-fit: cover;
         flex-shrink: 0;
     }
     .project-card:hover .project-image {
@@ -202,31 +227,52 @@
     }
     .project-overlay {
         position: relative;
+        width: 100%;
+        height: auto;
         opacity: 1;
         background: rgba(15, 20, 35, 0.95);
-        padding: 24px 20px;
+        padding: 20px 18px 22px;
         backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         transform: none !important;
     }
     .project-title {
         transform: none !important;
         font-size: 1.25rem;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
+        width: 100%;
+        overflow-wrap: break-word;
     }
     .project-description {
         font-size: 0.88rem;
-        margin-bottom: 15px;
+        margin-bottom: 14px;
+        width: 100%;
+        -webkit-line-clamp: unset;
+        overflow-wrap: break-word;
     }
     .project-tech-stack {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
+        width: 100%;
     }
     .tech-icon {
         width: 22px;
         height: 22px;
     }
+    .project-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
     .project-btn {
-        padding: 8px 18px;
+        padding: 9px 16px;
         font-size: 0.78rem;
+        white-space: nowrap;
+    }
+    .more-projects-card {
+        height: auto;
+        min-height: 260px;
+        aspect-ratio: auto;
     }
 }
 
